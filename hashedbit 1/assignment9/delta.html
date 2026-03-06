@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JS Practice 1 - Delta</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        h2 {
+            color: darkblue;
+        }
+        .box {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<h2>JS Practice 1 - Delta (Output)</h2>
+
+<div id="output"></div>
+
+<script>
+
+let result = "";
+
+// 1. var, let, const
+function scopeExample() {
+    var a = "I am var (Function Scoped)";
+    let b = "I am let (Block Scoped)";
+    const c = "I am const (Block Scoped & Cannot Reassign)";
+    return a + "<br>" + b + "<br>" + c;
+}
+result += "<div class='box'><b>1. Scope Example:</b><br>" + scopeExample() + "</div>";
+
+
+// 2. Second Fruit
+const fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes"];
+function getSecondFruit(arr) {
+    return arr[1];
+}
+result += "<div class='box'><b>2. Second Fruit:</b><br>" + getSecondFruit(fruits) + "</div>";
+
+
+// 3. Push and Pop
+function modifyArray(arr) {
+    arr.push("New Item");
+    arr.pop();
+    return arr;
+}
+result += "<div class='box'><b>3. Push & Pop:</b><br>" + modifyArray(["A","B","C"]) + "</div>";
+
+
+// 4. Square using map()
+function squareNumbers(arr) {
+    return arr.map(num => num * num);
+}
+result += "<div class='box'><b>4. Square Numbers:</b><br>" + squareNumbers([1,2,3,4,5]) + "</div>";
+
+
+// 5. Filter Odd Numbers
+function getOddNumbers(arr) {
+    return arr.filter(num => num % 2 !== 0);
+}
+result += "<div class='box'><b>5. Odd Numbers:</b><br>" + getOddNumbers([1,2,3,4,5,6,7,8]) + "</div>";
+
+
+// 6. Greeting Object
+const person = {
+    name: "Amit",
+    age: 22,
+    occupation: "Software Developer"
+};
+function greetPerson(obj) {
+    return `Hello, my name is ${obj.name}. I am ${obj.age} years old and I work as a ${obj.occupation}.`;
+}
+result += "<div class='box'><b>6. Greeting:</b><br>" + greetPerson(person) + "</div>";
+
+
+// 7. Rectangle Area
+function calculateArea(rect) {
+    return rect.width * rect.height;
+}
+result += "<div class='box'><b>7. Rectangle Area:</b><br>" + calculateArea({width:10, height:5}) + "</div>";
+
+
+// 8. Object Keys
+function getObjectKeys(obj) {
+    return Object.keys(obj);
+}
+result += "<div class='box'><b>8. Object Keys:</b><br>" + getObjectKeys({a:1, b:2, c:3}) + "</div>";
+
+
+// 9. Merge Objects
+function mergeObjects(obj1, obj2) {
+    return Object.assign({}, obj1, obj2);
+}
+result += "<div class='box'><b>9. Merged Object:</b><br>" + JSON.stringify(mergeObjects({a:1},{b:2})) + "</div>";
+
+
+// 10. Sum using reduce()
+function sumArray(arr) {
+    return arr.reduce((total, num) => total + num, 0);
+}
+result += "<div class='box'><b>10. Sum of Numbers:</b><br>" + sumArray([10,20,30,40]) + "</div>";
+
+document.getElementById("output").innerHTML = result;
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IPL 2022 Points Table</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function IPLTable() {
+  const [teams, setTeams] = React.useState([]);
+
+  React.useEffect(() => {
+    fetch("https://my-json-server.typicode.com/FreSauce/json-ipl/data")
+      .then(response => response.json())
+      .then(data => {
+        // Sort in ascending order based on NRR
+        const sortedData = data.sort((a, b) => a.NRR - b.NRR);
+        setTeams(sortedData);
+      })
+      .catch(error => console.error("Error fetching data:", error));
+  }, []);
+
+  return (
+    <div>
+      <h2>IPL 2022 Points Table</h2>
+
+      <table border="1" cellPadding="8">
+        <thead>
+          <tr>
+            <th>Team</th>
+            <th>Matches</th>
+            <th>Won</th>
+            <th>Lost</th>
+            <th>Points</th>
+            <th>NRR</th>
+          </tr>
+        </thead>
+        <tbody>
+          {teams.map((team, index) => (
+            <tr key={index}>
+              <td>{team.Team}</td>
+              <td>{team.M}</td>
+              <td>{team.W}</td>
+              <td>{team.L}</td>
+              <td>{team.P}</td>
+              <td>{team.NRR}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<IPLTable />);
+
+</script>
+
+</body>
+</html>

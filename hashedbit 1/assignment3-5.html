@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Replace Wrong Word</title>
+</head>
+<body>
+
+<h2>Replace Wrong Word in Sentence</h2>
+
+<p id="result"></p>
+
+<script>
+
+// Function using replace()
+function correctfn(string, wrong, correct) {
+    return string.replace(wrong, correct);
+}
+
+// Example
+let sentence = "I love my Indai";
+let output = correctfn(sentence, "Indai", "India");
+
+// Display result
+document.getElementById("result").innerHTML =
+    "Original Sentence: " + sentence + "<br><br>" +
+    "Corrected Sentence: " + output;
+
+</script>
+
+</body>
+</html>

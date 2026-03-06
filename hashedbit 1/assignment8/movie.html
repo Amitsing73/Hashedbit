@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>3D Movie Booking</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <style>
+    body {
+      margin:0;
+      font-family: Arial;
+      background: linear-gradient(135deg,#000428,#004e92);
+      color:white;
+      text-align:center;
+    }
+
+    .grid {
+      display:flex;
+      justify-content:center;
+      gap:30px;
+      margin-top:40px;
+      flex-wrap:wrap;
+    }
+
+    .card {
+      width:220px;
+      height:330px;
+      perspective:1000px;
+      cursor:pointer;
+    }
+
+    .inner {
+      width:100%;
+      height:100%;
+      transition:0.6s;
+      transform-style:preserve-3d;
+      position:relative;
+    }
+
+    .card:hover .inner {
+      transform:rotateY(180deg);
+    }
+
+    .front, .back {
+      position:absolute;
+      width:100%;
+      height:100%;
+      backface-visibility:hidden;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 10px 20px rgba(0,0,0,0.6);
+    }
+
+    .front img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .back {
+      background:#111;
+      transform:rotateY(180deg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:20px;
+    }
+
+    button {
+      padding:10px 15px;
+      margin:10px;
+      border:none;
+      border-radius:5px;
+      background:#ff9800;
+      color:white;
+      cursor:pointer;
+    }
+
+    input {
+      padding:10px;
+      margin:5px;
+      width:250px;
+      border-radius:5px;
+      border:none;
+    }
+  </style>
+</head>
+
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+
+function App(){
+
+  const [page,setPage] = React.useState("home");
+  const [selected,setSelected] = React.useState(null);
+  const [form,setForm] = React.useState({name:"",email:"",mobile:""});
+  const [bookingId,setBookingId] = React.useState("");
+
+  const movies = [
+    { id: 1,
+      name: "RRR",
+      img: "https://upload.wikimedia.org/wikipedia/en/d/d7/RRR_Poster.jpg"},
+    {  id: 3,
+      name: "Jawan",
+      img: "https://upload.wikimedia.org/wikipedia/en/3/39/Jawan_film_poster.jpg"},
+    {id: 4,
+      name: "Pathaan",
+      img: "https://upload.wikimedia.org/wikipedia/en/c/c3/Pathaan_film_poster.jpg"}
+  ];
+
+  if(page==="home"){
+    return(
+      <div>
+        <h2>Select Movie 🎬</h2>
+        <div className="grid">
+          {movies.map(movie=>(
+            <div className="card" key={movie.id}
+              onClick={()=>{setSelected(movie);setPage("details");}}>
+              <div className="inner">
+                <div className="front">
+                  <img src={movie.img}/>
+                </div>
+                <div className="back">
+                  {movie.name}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  if(page==="details"){
+    return(
+      <div>
+        <h2>{selected.name}</h2>
+        <img src={selected.img} width="300"/>
+        <br/>
+        <button onClick={()=>setPage("form")}>Book Seat</button>
+        <button onClick={()=>setPage("home")}>Back</button>
+      </div>
+    )
+  }
+
+  if(page==="form"){
+    return(
+      <div>
+        <h2>Fill Details</h2>
+        <input placeholder="Name"
+          onChange={(e)=>setForm({...form,name:e.target.value})}/>
+        <br/>
+        <input placeholder="Email"
+          onChange={(e)=>setForm({...form,email:e.target.value})}/>
+        <br/>
+        <input placeholder="Mobile"
+          onChange={(e)=>setForm({...form,mobile:e.target.value})}/>
+        <br/>
+        <button onClick={()=>{
+          if(!form.name||!form.email||!form.mobile){
+            alert("Fill all fields");
+            return;
+          }
+          setBookingId("IND"+Math.floor(Math.random()*100000));
+          setPage("success");
+        }}>Submit</button>
+        <button onClick={()=>setPage("details")}>Back</button>
+      </div>
+    )
+  }
+
+  if(page==="success"){
+    return(
+      <div>
+        <h2>🎉 Seat Booked Successfully</h2>
+        <h3>Booking ID: {bookingId}</h3>
+        <p>Name: {form.name}</p>
+        <p>Email: {form.email}</p>
+        <p>Mobile: {form.mobile}</p>
+        <button onClick={()=>setPage("home")}>Go Home</button>
+      </div>
+    )
+  }
+
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+
+</script>
+</body>
+</html>

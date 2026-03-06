@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Average</title>
+</head>
+<body>
+
+<h2>Student Average Calculation</h2>
+
+<p id="result"></p>
+
+<script>
+
+// Proper Input Format
+const students = [
+    {
+        name: "student1",
+        marks: {
+            subject1: 44,
+            subject2: 56,
+            subject3: 87,
+            subject4: 97,
+            subject5: 37
+        }
+    },
+    {
+        name: "student2",
+        marks: {
+            subject1: 44,
+            subject2: 56,
+            subject3: 87,
+            subject4: 97,
+            subject5: 37
+        }
+    },
+    {
+        name: "student3",
+        marks: {
+            subject1: 44,
+            subject2: 56,
+            subject3: 87,
+            subject4: 97,
+            subject5: 37
+        }
+    }
+];
+
+// Calculate average using map + Object.values + reduce
+const output = students.map(student => {
+
+    const scores = Object.values(student.marks);
+
+    const total = scores.reduce((sum, mark) => sum + mark, 0);
+
+    const average = Math.floor(total / scores.length);
+
+    return {
+        name: student.name,
+        average: average
+    };
+});
+
+// Display result
+document.getElementById("result").innerHTML =
+    "<pre>" + JSON.stringify(output, null, 2) + "</pre>";
+
+</script>
+
+</body>
+</html>

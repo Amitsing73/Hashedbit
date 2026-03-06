@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Word Counter</title>
+</head>
+<body>
+
+<h2>Count Words in Paragraph</h2>
+
+<textarea id="paragraph" rows="6" cols="50" 
+placeholder="Enter your paragraph here..."></textarea>
+<br><br>
+
+<button onclick="countWords()">Count Words</button>
+
+<p id="result"></p>
+
+<script>
+
+// Function to count words
+function wordCount(text) {
+    // Remove extra spaces from start and end
+    text = text.trim();
+
+    // If empty string
+    if (text === "") return 0;
+
+    // Split by one or more spaces
+    let words = text.split(/\s+/);
+
+    return words.length;
+}
+
+function countWords() {
+    let paragraph = document.getElementById("paragraph").value;
+
+    let totalWords = wordCount(paragraph);
+
+    document.getElementById("result").innerText =
+        "Total Words: " + totalWords;
+}
+
+</script>
+
+</body>
+</html>

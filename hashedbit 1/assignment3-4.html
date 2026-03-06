@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vowel and Consonant Counter</title>
+</head>
+<body>
+
+<h2>Count Vowels and Consonants</h2>
+
+<p id="result"></p>
+
+<script>
+
+// String with more than 20 characters
+let str = "India is a beautiful country";
+
+// Convert to lowercase
+str = str.toLowerCase();
+
+let vowels = 0;
+let consonants = 0;
+
+for (let i = 0; i < str.length; i++) {
+
+    let ch = str[i];
+
+    // Check if alphabet
+    if (ch >= 'a' && ch <= 'z') {
+
+        if ("aeiou".includes(ch)) {
+            vowels++;
+        } else {
+            consonants++;
+        }
+    }
+}
+
+// Display result
+document.getElementById("result").innerHTML =
+    "String: " + str + "<br><br>" +
+    "Vowels: " + vowels + "<br>" +
+    "Consonants: " + consonants;
+
+</script>
+
+</body>
+</html>

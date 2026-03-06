@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Calculator</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4e73df,#1cc88a);
+    font-family:Arial;
+}
+
+.calculator{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    width:280px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+input, select, button{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    font-size:16px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#4e73df;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2e59d9;
+}
+
+#result{
+    font-weight:bold;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <h2>Calculator</h2>
+
+    <input type="number" id="num1" placeholder="Enter first number">
+
+    <select id="operator">
+        <option value="+">Addition (+)</option>
+        <option value="-">Subtraction (-)</option>
+        <option value="*">Multiplication (*)</option>
+        <option value="/">Division (/)</option>
+    </select>
+
+    <input type="number" id="num2" placeholder="Enter second number">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+
+function calculate() {
+    let n1 = parseFloat(document.getElementById("num1").value);
+    let n2 = parseFloat(document.getElementById("num2").value);
+    let op = document.getElementById("operator").value;
+    let res;
+
+    if (isNaN(n1) || isNaN(n2)) {
+        document.getElementById("result").innerText = "Please enter valid numbers";
+        return;
+    }
+
+    switch(op) {
+        case "+":
+            res = n1 + n2;
+            break;
+
+        case "-":
+            res = n1 - n2;
+            break;
+
+        case "*":
+            res = n1 * n2;
+            break;
+
+        case "/":
+            if(n2 === 0){
+                document.getElementById("result").innerText = "Cannot divide by zero";
+                return;
+            }
+            res = n1 / n2;
+            break;
+
+        default:
+            document.getElementById("result").innerText = "Invalid Operator";
+            return;
+    }
+
+    document.getElementById("result").innerText = "Result: " + res;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Filter Numbers</title>
+</head>
+<body>
+
+<h2>Numbers Greater Than 5</h2>
+
+<p id="result"></p>
+
+<script>
+
+// Given array
+let inputArr = [1, 2, 3, 9, 10, 7, 5, 4, 3];
+
+// Filter numbers greater than 5
+let answer = inputArr.filter(function(num) {
+    return num > 5;
+});
+
+// Display result
+document.getElementById("result").innerHTML =
+    "Original Array: " + inputArr + "<br><br>" +
+    "Filtered Array ( > 5 ): " + answer;
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Filter States</title>
+</head>
+<body>
+
+<h2>Indian States (After Removing Vowel Starting States)</h2>
+
+<p id="result"></p>
+
+<script>
+
+// Array of Indian States
+let states = [
+    "Andhra Pradesh",
+    "Arunachal Pradesh",
+    "Assam",
+    "Bihar",
+    "Chhattisgarh",
+    "Goa",
+    "Gujarat",
+    "Haryana",
+    "Himachal Pradesh",
+    "Jharkhand",
+    "Karnataka",
+    "Kerala",
+    "Madhya Pradesh",
+    "Maharashtra",
+    "Manipur",
+    "Meghalaya",
+    "Mizoram",
+    "Nagaland",
+    "Odisha",
+    "Punjab",
+    "Rajasthan",
+    "Sikkim",
+    "Tamil Nadu",
+    "Telangana",
+    "Tripura",
+    "Uttar Pradesh",
+    "Uttarakhand",
+    "West Bengal"
+];
+
+// Filter states not starting with vowels
+let filteredStates = states.filter(function(state) {
+    let firstLetter = state.charAt(0).toUpperCase();
+    return !["A", "E", "I", "O", "U"].includes(firstLetter);
+});
+
+// Display result in browser
+document.getElementById("result").innerHTML = filteredStates.join("<br>");
+
+</script>
+
+</body>
+</html>

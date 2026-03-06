@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reverse Words</title>
+</head>
+<body>
+
+<h2>Reverse Words in Sentence</h2>
+
+<p id="result"></p>
+
+<script>
+
+// Given string
+let str = "I love my India";
+
+// Reverse words
+let output = str.split(" ")      // Convert to array of words
+                .reverse()       // Reverse array
+                .join(" ");      // Join back to string
+
+// Display result
+document.getElementById("result").innerText = output;
+
+</script>
+
+</body>
+</html>

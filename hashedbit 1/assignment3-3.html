@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Splice Example</title>
+</head>
+<body>
+
+<h2>Using splice() to Modify String</h2>
+
+<p id="result"></p>
+
+<script>
+
+// Given string
+let string = "INDIA";
+
+// Convert string to array
+let arr = string.split("");
+
+// Remove last 2 letters ("IA")
+arr.splice(3, 2);
+
+// Add "ONESIA" at index 3
+arr.splice(3, 0, "O", "N", "E", "S", "I", "A");
+
+// Convert back to string
+let output = arr.join("");
+
+// Display result
+document.getElementById("result").innerText = output;
+
+</script>
+
+</body>
+</html>

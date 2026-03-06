@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Salary Tax Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Find Tax on Salary</h2>
+
+    <input type="number" id="salary" placeholder="Enter Salary">
+    <button onclick="calculateTax()">Calculate Tax</button>
+
+    <div id="result"></div>
+
+<script>
+
+function findTax(salary) {
+    let tax = 0;
+
+    switch(true) {
+
+        case (salary > 0 && salary <= 500000):
+            tax = 0;
+            break;
+
+        case (salary > 500000 && salary <= 1000000):
+            tax = salary * 0.10;
+            break;
+
+        case (salary > 1000000 && salary <= 1500000):
+            tax = salary * 0.20;
+            break;
+
+        case (salary > 1500000):
+            tax = salary * 0.30;
+            break;
+
+        default:
+            tax = "Invalid Salary";
+    }
+
+    return tax;
+}
+
+function calculateTax() {
+    let salary = parseFloat(document.getElementById("salary").value);
+
+    if (isNaN(salary) || salary <= 0) {
+        document.getElementById("result").innerText = "Please enter valid salary!";
+        return;
+    }
+
+    let taxAmount = findTax(salary);
+
+    document.getElementById("result").innerText = 
+        "Tax Amount: ₹ " + taxAmount;
+}
+
+</script>
+
+</body>
+</html>

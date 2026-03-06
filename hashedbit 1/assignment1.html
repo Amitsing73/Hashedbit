@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webpage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* HEADER */
+        header {
+            background-color: #007bff;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+        
+        /* NAVIGATION */
+        nav {
+            background-color: #222;
+            padding: 12px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 10px 18px;
+            transition: 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: #007bff;
+            border-radius: 6px;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            height: 420px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://picsum.photos/id/1016/2000/1200') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+            padding: 20px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+        }
+        
+        .hero button {
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .hero button:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+        
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        h3 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: #007bff;
+        }
+        
+        /* CARDS */
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+        }
+        
+        .card {
+            background: white;
+            width: 340px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: 0.4s;
+        }
+        
+        .card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        
+        .card p {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        /* FOOTER */
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 50px;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.3rem;
+            }
+            nav ul {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Simple Webpage</h1>
+    </header>
+
+    <!-- NAV -->
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Portfolio</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Welcome to My Demo webpage</h2>
+            <p>Beautiful, clean and fully responsive webpage </p>
+            <button onclick="alert('Thank you for visiting!')">Get Started</button>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <h3>Our Features</h3>
+        
+        <div class="cards">
+            
+            <!-- Card 1 -->
+            <div class="card">
+                <img src="https://picsum.photos/id/1015/800/600" alt="Feature 1">
+                <div class="card-content">
+                    <h4>Responsive Design</h4>
+                    <p>Looks perfect on mobile, tablet and desktop screens.</p>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="card">
+                <img src="https://picsum.photos/id/201/800/600" alt="Feature 2">
+                <div class="card-content">
+                    <h4>Modern UI</h4>
+                    <p>Clean and professional look with smooth hover effects.</p>
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="card">
+                <img src="https://picsum.photos/id/133/800/600" alt="Feature 3">
+                <div class="card-content">
+                    <h4>Easy to Edit</h4>
+                    <p>Just open the file and change text, images or colors.</p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+</body>
+</html>

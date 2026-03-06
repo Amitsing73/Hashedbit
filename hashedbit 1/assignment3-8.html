@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Repeated Sum of Digits</title>
+</head>
+<body>
+
+<h2>Repeated Sum of Digits</h2>
+
+<input type="number" id="number" placeholder="Enter a number">
+<button onclick="calculate()">Calculate</button>
+
+<p id="result"></p>
+
+<script>
+
+// Function to calculate repeated sum
+function repeatedSum(num) {
+
+    while (num >= 10) {   // Repeat until single digit
+        let sum = 0;
+
+        while (num > 0) {
+            sum += num % 10;     // Get last digit
+            num = Math.floor(num / 10);  // Remove last digit
+        }
+
+        num = sum;  // Continue with new sum
+    }
+
+    return num;
+}
+
+function calculate() {
+    let number = parseInt(document.getElementById("number").value);
+
+    if (isNaN(number) || number < 0) {
+        document.getElementById("result").innerText = "Please enter valid number!";
+        return;
+    }
+
+    let result = repeatedSum(number);
+
+    document.getElementById("result").innerText =
+        "Final Single Digit: " + result;
+}
+
+</script>
+
+</body>
+</html>
